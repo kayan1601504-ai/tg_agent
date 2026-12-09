@@ -1,0 +1,78 @@
+{
+  "timezone": "Africa/Cairo",
+  "daily_report_time": "21:00",
+  "morning_brief_time": "08:30",
+  "pending_nudge_hours": 6,
+  "gap_alert_days": 7,
+  "max_file_mb": 200,
+  "approval_mode": true,
+  "auto_publish_threshold": 0.9,
+  "allowed_extensions": [
+    ".pdf",
+    ".docx",
+    ".doc",
+    ".pptx",
+    ".epub",
+    ".zip",
+    ".rar"
+  ],
+  "delay_between_items_sec": [
+    5,
+    15
+  ],
+  "keep_files_after_publish": false,
+  "channels": [
+    "@channel_one",
+    "@channel_two"
+  ],
+  "sections": [
+    {
+      "name": "الثانوية العامة",
+      "description": "مذكرات وملخصات ومراجعات لمواد الثانوية العامة"
+    },
+    {
+      "name": "الجامعة",
+      "description": "كتب ومحاضرات ومراجعات للمواد الجامعية"
+    },
+    {
+      "name": "كتب عامة",
+      "description": "كتب ثقافية وتنمية بشرية وروايات"
+    }
+  ],
+  "naming": {
+    "template": "{subject} - {title}",
+    "max_len": 120
+  },
+  "image_bot": {
+    "enabled": false,
+    "username": "@your_image_bot",
+    "pre_commands": [],
+    "send_caption": "",
+    "timeout_sec": 180
+  },
+  "publisher": {
+    "default_target": "me",
+    "section_targets": {},
+    "caption_template": "📚 {section}\n{title}"
+  },
+  "peers": {
+    "instinct": {
+      "username": "",
+      "timeout_sec": 120,
+      "quiet_sec": 8,
+      "max_calls_per_hour": 20,
+      "auto_escalate": true,
+      "prefix": ""
+    }
+  },
+  "youtube": {
+    "cookies_file": "",
+    "proxy": "",
+    "max_video_minutes": 45
+  },
+  "learning": {
+    "enabled": true,
+    "reflection_time": "23:30",
+    "max_lessons_in_prompt": 15
+  }
+}

@@ -1,0 +1,7 @@
+.env
+data/
+*.session
+__pycache__/
+tests/
+.git/
+*.zip
