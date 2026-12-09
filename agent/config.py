@@ -64,6 +64,9 @@ def load() -> Settings:
             cfg = _merge(cfg, json.loads(extra))
         except ValueError as e:
             raise SystemExit(f"CONFIG_JSON مش JSON صالح: {e}")
+    model = os.getenv("GEMINI_MODEL", "").strip() or "gemini-3.5-flash-lite"
+    if model == "gemini-2.5-flash":
+        model = "gemini-3.5-flash-lite"
     return Settings(
         api_id=int(_req("API_ID")),
         api_hash=_req("API_HASH"),
@@ -71,7 +74,7 @@ def load() -> Settings:
         bot_token=_req("BOT_TOKEN"),
         owner_id=int(_req("OWNER_ID")),
         gemini_keys=_keys(),
-        model=os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
+        model=model,
         fallback_model=os.getenv("GEMINI_FALLBACK_MODEL", "").strip(),
         data_dir=data_dir,
         cfg=cfg,
